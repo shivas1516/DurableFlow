@@ -8,8 +8,6 @@ DurableFlow is a learning project focused on building a reliable and scalable sy
 
 ![DurableFlow High-Level Design](https://raw.githubusercontent.com/shivas1516/DurableFlow/main/durableflow-hld.svg)
 
-[View HLD](https://github.com/shivas1516/DurableFlow/blob/main/durableflow-hld.svg)
-
 ## Running the Project
 
 The project uses Docker Compose to manage its containerized infrastructure.
