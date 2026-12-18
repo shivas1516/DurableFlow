@@ -1,249 +1,320 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1040" width="1400" height="1040" font-family="-apple-system, 'Segoe UI', Roboto, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1720 1140" width="1720" height="1140" font-family="'Trebuchet MS', 'Segoe UI', Roboto, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
   <defs>
     <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
     <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ea580c"/></marker>
     <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
     <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/></marker>
     <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/></marker>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000" flood-opacity="0.22"/>
+    </filter>
     <style>
-      .h { font-size: 13.5px; font-weight: 700; fill: #111827; }
-      .s { font-size: 11.5px; fill: #374151; }
-      .c { font-size: 13px; font-weight: 700; fill: #1f2937; }
-      .l { font-size: 11px; fill: #374151; font-style: italic; }
-      .box { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.3; }
+      .lbl { font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .sub { font-size: 11px; fill: #4b5563; }
+      .tt { font-size: 12px; font-weight: 700; fill: #111827; }
+      .lb { font-size: 11px; font-style: italic; fill: #374151; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
     </style>
+
+    <!-- Simplified brand-style icons, centered on 0,0 -->
+    <g id="ic-spring"><circle r="14" fill="#6db33f"/><path d="M-7 7 C-9 -3 1 -10 8 -8 C8 -1 4 7 -7 7 Z" fill="#fff"/><path d="M-6 8 C-2 2 2 -2 6 -6" stroke="#6db33f" stroke-width="1.2" fill="none"/></g>
+    <g id="ic-kafka"><circle r="14" fill="#231f20"/><g stroke="#fff" stroke-width="1.6"><line x1="-5" y1="0" x2="4" y2="-6"/><line x1="-5" y1="0" x2="4" y2="6"/></g><g fill="#fff"><circle cx="-5" cy="0" r="3"/><circle cx="5" cy="-6" r="2.5"/><circle cx="5" cy="6" r="2.5"/></g></g>
+    <g id="ic-pg"><circle r="14" fill="#336791"/><ellipse cx="0" cy="-6" rx="7" ry="2.8" fill="#fff"/><path d="M-7 -6 V6 C-7 9.5 7 9.5 7 6 V-6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M-7 0 C-7 3.5 7 3.5 7 0" fill="none" stroke="#fff" stroke-width="1.4"/></g>
+    <g id="ic-redis"><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#dc382d"/><path d="M-8 -6 L0 -10 L8 -6 L0 -2 Z" fill="#fff"/><path d="M-8 0 L0 -4 L8 0 L0 4 Z" fill="#fff" opacity=".8"/><path d="M-8 6 L0 2 L8 6 L0 10 Z" fill="#fff" opacity=".6"/></g>
+    <g id="ic-fastapi"><circle r="14" fill="#009688"/><path d="M2 -9 L-5 2 H0 L-2 9 L6 -3 H1 Z" fill="#fff"/></g>
+    <g id="ic-ollama"><circle r="14" fill="#fff" stroke="#111827" stroke-width="1.5"/><path d="M-7 -5 L-6 -12 L-2 -8 Z" fill="#111827"/><path d="M7 -5 L6 -12 L2 -8 Z" fill="#111827"/><ellipse cx="0" cy="1.5" rx="7" ry="8" fill="#fff" stroke="#111827" stroke-width="1.4"/><circle cx="-3" cy="-1" r="1.2" fill="#111827"/><circle cx="3" cy="-1" r="1.2" fill="#111827"/><ellipse cx="0" cy="4.5" rx="2.5" ry="1.8" fill="#111827"/></g>
+    <g id="ic-mcp"><circle r="14" fill="#111827"/><text y="3.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">MCP</text></g>
+    <g id="ic-swagger"><circle r="14" fill="#85ea2d"/><text y="5" text-anchor="middle" font-size="12" font-weight="700" fill="#173647">{ }</text></g>
+    <g id="ic-admin"><circle r="14" fill="#f97316"/><circle cx="0" cy="-3.5" r="4.5" fill="#fff"/><path d="M-8 10 C-8 3 8 3 8 10 Z" fill="#fff"/></g>
+    <g id="ic-user"><circle r="14" fill="#3b82f6"/><circle cx="0" cy="-3.5" r="4.5" fill="#fff"/><path d="M-8 10 C-8 3 8 3 8 10 Z" fill="#fff"/></g>
+    <g id="ic-gear"><rect x="-14" y="-14" width="28" height="28" rx="8" fill="#16a34a"/><circle r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 -11 V-7.5 M0 11 V7.5 M-11 0 H-7.5 M11 0 H7.5 M-7.5 -7.5 L-5.5 -5.5 M7.5 7.5 L5.5 5.5 M-7.5 7.5 L-5.5 5.5 M7.5 -7.5 L5.5 -5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>
+    <g id="ic-heart"><path d="M0 8 C-12 0 -8 -9 0 -4 C8 -9 12 0 0 8 Z" fill="#ef4444"/></g>
+    <g id="ic-lock"><rect x="-7" y="-1" width="14" height="10" rx="2.5" fill="#f59e0b"/><path d="M-4.5 -1 V-4.5 C-4.5 -10.5 4.5 -10.5 4.5 -4.5 V-1" fill="none" stroke="#f59e0b" stroke-width="2.2"/></g>
+    <g id="ic-key"><circle r="14" fill="#ea580c"/><circle cx="-4" cy="0" r="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 0 H9 M6.5 0 V3.5 M9 0 V3" stroke="#fff" stroke-width="2" fill="none"/></g>
+    <g id="ic-gauge"><circle r="14" fill="#7c3aed"/><path d="M-8 4 A8 8 0 0 1 8 4" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 4 L5 -3" stroke="#fff" stroke-width="2"/></g>
+    <g id="ic-cloud"><circle r="14" fill="#94a3b8"/><path d="M-8 5 C-13 5 -12 -3 -6 -3 C-5 -9 5 -9 6 -3 C12 -3 12 5 8 5 Z" fill="#fff"/></g>
+    <g id="ic-recycle"><circle r="14" fill="#6b7280"/><path d="M-6 -2 A6 6 0 0 1 5 -4" stroke="#fff" fill="none" stroke-width="2"/><path d="M6 2 A6 6 0 0 1 -5 4" stroke="#fff" fill="none" stroke-width="2"/><path d="M5 -9 L9 -3 L2 -3 Z" fill="#fff"/><path d="M-5 9 L-9 3 L-2 3 Z" fill="#fff"/></g>
+    <g id="ic-json"><rect x="-14" y="-14" width="28" height="28" rx="7" fill="#6366f1"/><text y="5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">{ }</text></g>
+    <g id="ic-list"><rect x="-14" y="-14" width="28" height="28" rx="7" fill="#0ea5e9"/><path d="M-7 -5 H7 M-7 0 H7 M-7 5 H3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+    <g id="ic-router"><circle r="14" fill="#0ea5e9"/><path d="M-7 -4 H5 M2 -8 L6 -4 L2 0 M7 4 H-5 M-2 0 L-6 4 L-2 8" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></g>
+    <g id="ic-breaker"><circle r="14" fill="#ef4444"/><rect x="-7" y="-2" width="14" height="4" rx="2" fill="#fff"/></g>
+    <g id="ic-docker"><path d="M-9 2 H9 C9 7 3 9 -3 9 C-8 9 -9 5 -9 2 Z" fill="#0db7ed"/><g fill="#0db7ed"><rect x="-8" y="-3" width="4" height="4"/><rect x="-3" y="-3" width="4" height="4"/><rect x="2" y="-3" width="4" height="4"/><rect x="-3" y="-8" width="4" height="4"/></g></g>
   </defs>
 
-  <rect width="1400" height="1040" fill="#ffffff"/>
+  <rect width="1720" height="1140" fill="#ffffff"/>
 
   <!-- Title -->
-  <text x="700" y="30" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">DurableFlow · High-Level Design (HLD)</text>
-  <text x="700" y="50" text-anchor="middle" font-size="12.5" fill="#4b5563">Distributed AI workflow orchestrator · Spring Boot · Kafka · PostgreSQL · Redis · FastAPI gateway · Ollama · Docker Compose</text>
+  <text x="860" y="34" text-anchor="middle" font-size="25" font-weight="700" fill="#111827">DurableFlow · Component View</text>
+  <text x="860" y="54" text-anchor="middle" font-size="13" fill="#4b5563">Every card is its own Docker container · Redis and PostgreSQL are single shared containers used by several services</text>
 
-  <!-- Legend -->
-  <rect x="900" y="68" width="460" height="108" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
-  <text x="915" y="90" class="c">Legend</text>
-  <line x1="915" y1="108" x2="950" y2="108" stroke="#2563eb" stroke-width="2.5"/><text x="958" y="112" class="s">HTTP request / DB write</text>
-  <line x1="915" y1="132" x2="950" y2="132" stroke="#ea580c" stroke-width="2.5"/><text x="958" y="136" class="s">JWT auth / token issue</text>
-  <line x1="915" y1="156" x2="950" y2="156" stroke="#16a34a" stroke-width="2.5"/><text x="958" y="160" class="s">Kafka messages</text>
-  <line x1="1135" y1="108" x2="1170" y2="108" stroke="#7c3aed" stroke-width="2.5"/><text x="1178" y="112" class="s">LLM / tool calls</text>
-  <line x1="1135" y1="132" x2="1170" y2="132" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="6 4"/><text x="1178" y="136" class="s">Failure recovery</text>
+  <!-- ============ CLIENT ============ -->
+  <g transform="translate(70 195) scale(1.5)" filter="url(#sh)"><use xlink:href="#ic-admin"/></g>
+  <text x="70" y="232" text-anchor="middle" class="lbl">Admin</text>
+  <g transform="translate(70 300) scale(1.5)" filter="url(#sh)"><use xlink:href="#ic-user"/></g>
+  <text x="70" y="337" text-anchor="middle" class="lbl">User</text>
+  <g transform="translate(205 250) scale(1.8)" filter="url(#sh)"><use xlink:href="#ic-swagger"/></g>
+  <text x="205" y="292" text-anchor="middle" class="lbl">Swagger UI</text>
+  <text x="205" y="307" text-anchor="middle" class="sub">browser client</text>
+  <line x1="92" y1="198" x2="180" y2="238" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="92" y1="298" x2="180" y2="264" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="232" y1="250" x2="298" y2="250" stroke="#ea580c" stroke-width="2.4" marker-end="url(#ao)"/>
+  <text x="265" y="240" text-anchor="middle" class="lb">① request</text>
 
-  <!-- Actors -->
-  <rect x="60" y="72" width="130" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
-  <text x="125" y="91" text-anchor="middle" class="h">Admin</text>
-  <text x="125" y="107" text-anchor="middle" class="s">ROLE_ADMIN</text>
-  <rect x="60" y="124" width="130" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
-  <text x="125" y="143" text-anchor="middle" class="h">User</text>
-  <text x="125" y="159" text-anchor="middle" class="s">ROLE_USER</text>
+  <!-- ============ SPRING BOOT API ============ -->
+  <rect x="300" y="140" width="270" height="255" rx="20" fill="#fff" stroke="#6db33f" stroke-width="2.2" filter="url(#sh)"/>
+  <g transform="translate(336 178) scale(1.8)"><use xlink:href="#ic-spring"/></g>
+  <text x="366" y="176" class="lbl">Spring Boot API</text>
+  <text x="366" y="192" class="sub">Docker container</text>
+  <g transform="translate(548 162) scale(.9)"><use xlink:href="#ic-docker"/></g>
+  <circle cx="320" cy="221" r="3" fill="#6db33f"/><text x="330" y="225" class="sub">Spring MVC endpoints</text>
+  <circle cx="320" cy="247" r="3" fill="#6db33f"/><text x="330" y="251" class="sub">RBAC · Admin / User</text>
+  <circle cx="320" cy="273" r="3" fill="#6db33f"/><text x="330" y="277" class="sub">Login, logout, session handling</text>
+  <circle cx="320" cy="299" r="3" fill="#6db33f"/><text x="330" y="303" class="sub">Kafka producer</text>
+  <circle cx="320" cy="325" r="3" fill="#6db33f"/><text x="330" y="329" class="sub">Issues worker (service) JWTs</text>
+  <circle cx="320" cy="351" r="3" fill="#6db33f"/><text x="330" y="355" class="sub">BCrypt password hashing</text>
 
-  <!-- Swagger -->
-  <rect x="330" y="85" width="230" height="70" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
-  <text x="445" y="110" text-anchor="middle" class="h">Swagger UI / Web Client</text>
-  <text x="445" y="129" text-anchor="middle" class="s">register · login · logout</text>
-  <text x="445" y="145" text-anchor="middle" class="s">paste access token, submit ticker</text>
+  <!-- ============ POSTGRES ============ -->
+<rect x="680" y="140" width="340" height="255" rx="20" fill="#fff" stroke="#6366f1" stroke-width="2.2" filter="url(#sh)"/>
 
-  <line x1="190" y1="94" x2="328" y2="112" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-  <line x1="190" y1="146" x2="328" y2="128" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-  <line x1="445" y1="155" x2="445" y2="233" stroke="#ea580c" stroke-width="2" marker-end="url(#ao)"/>
-  <text x="455" y="185" class="l">HTTPS · Bearer JWT</text>
-  <line x1="345" y1="155" x2="200" y2="233" stroke="#ea580c" stroke-width="2" marker-end="url(#ao)"/>
-  <text x="95" y="188" class="l">login / logout</text>
+  <g transform="translate(716 178) scale(1.8)"><use xlink:href="#ic-pg"/></g>
+  <text x="746" y="176" class="lbl">PostgreSQL</text>
+  <text x="746" y="192" class="sub">one container · 4 tables</text>
+  <g transform="translate(1000 162) scale(.9)"><use xlink:href="#ic-docker"/></g>
 
-  <!-- API Service -->
-  <rect x="60" y="195" width="740" height="235" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
-  <text x="75" y="219" class="c">API Service · Java Spring Boot · container (stateless)</text>
+  <!-- User Details -->
+  <rect x="695" y="205" width="310" height="40" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <g transform="translate(722 225)"><use xlink:href="#ic-json"/></g>
+  <text x="745" y="221" class="tt">User Details</text>
+  <text x="745" y="236" class="sub">User and Admin credentials</text>
 
-  <rect x="75" y="235" width="225" height="185" rx="8" class="box"/>
-  <text x="87" y="257" class="h">Auth &amp; Session</text>
-  <text x="87" y="279" class="s">POST /auth/register</text>
-  <text x="87" y="298" class="s">POST /auth/login</text>
-  <text x="87" y="317" class="s">POST /auth/refresh · /logout</text>
-  <text x="87" y="336" class="s">BCrypt password hash</text>
-  <text x="87" y="355" class="s">Access JWT (15 min) + refresh token</text>
-  <text x="87" y="374" class="s">POST /auth/service-token (workers)</text>
-  <text x="87" y="398" class="s" fill="#6b7280">users · refresh_tokens tables</text>
+  <!-- Status table -->
+  <rect x="695" y="251" width="310" height="40" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <g transform="translate(722 271)"><use xlink:href="#ic-list"/></g>
+  <text x="745" y="267" class="tt">Status table</text>
+  <text x="745" y="282" class="sub">request status · lease · fencing token</text>
 
-  <rect x="315" y="235" width="225" height="85" rx="8" class="box"/>
-  <text x="327" y="256" class="h">JWT Filter + RBAC</text>
-  <text x="327" y="274" class="s">ADMIN: users + all workflows</text>
-  <text x="327" y="290" class="s">USER: own workflows only</text>
-  <text x="327" y="306" class="s">SERVICE: worker → gateway</text>
+  <!-- Worker JWT access control -->
+  <rect x="695" y="297" width="310" height="40" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <g transform="translate(722 317)"><use xlink:href="#ic-key"/></g>
+  <text x="745" y="313" class="tt">Worker JWT access control</text>
+  <text x="745" y="328" class="sub">service clients · gateway worker revocation</text>
 
-  <rect x="315" y="335" width="225" height="85" rx="8" class="box"/>
-  <text x="327" y="356" class="h">Kafka Producer</text>
-  <text x="327" y="378" class="s">publish workflow id</text>
-  <text x="327" y="396" class="s">after the DB insert (status pending)</text>
+  <!-- Agent state -->
+  <rect x="695" y="343" width="310" height="40" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <g transform="translate(722 363)"><use xlink:href="#ic-json"/></g>
+  <text x="745" y="359" class="tt">Agent state</text>
+  <text x="745" y="374" class="sub">step checkpoints for rollback (JSONB)</text>
+  <!-- ============ REDIS ============ -->
+  <rect x="1070" y="140" width="250" height="255" rx="20" fill="#fff" stroke="#ef4444" stroke-width="2.2" filter="url(#sh)"/>
+  <g transform="translate(1104 176) scale(1.6)"><use xlink:href="#ic-redis"/></g>
+  <text x="1130" y="174" class="lbl">Redis</text>
+  <text x="1130" y="190" class="sub">one container · two logical DBs</text>
+  <g transform="translate(1300 162) scale(.9)"><use xlink:href="#ic-docker"/></g>
+  <rect x="1085" y="215" width="220" height="70" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+  <rect x="1085" y="215" width="7" height="70" rx="3" fill="#ea580c"/>
+  <text x="1106" y="240" class="tt">DB 0 · Sessions</text>
+  <text x="1106" y="257" class="sub">login sessions · TTL</text>
+  <text x="1106" y="272" class="sub">used by the Spring Boot API</text>
+  <rect x="1085" y="300" width="220" height="70" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <rect x="1085" y="300" width="7" height="70" rx="3" fill="#7c3aed"/>
+  <text x="1106" y="325" class="tt">DB 1 · LLM cache</text>
+  <text x="1106" y="342" class="sub">exact-match TTL · rate limits</text>
+  <text x="1106" y="357" class="sub">used by the LLM gateway</text>
 
-  <rect x="545" y="235" width="240" height="185" rx="8" class="box"/>
-  <text x="557" y="257" class="h">Workflow API</text>
-  <text x="557" y="279" class="s">POST /workflows {ticker}</text>
-  <text x="557" y="298" class="s">GET /workflows/{id} status</text>
-  <text x="557" y="317" class="s">GET report (owner only)</text>
-  <text x="557" y="342" class="s" font-weight="600">Admin only:</text>
-  <text x="557" y="360" class="s">POST /admin/users (user or admin)</text>
-  <text x="557" y="378" class="s">list all workflows, worker status</text>
+  <!-- API -> Postgres, API -> Redis (arc), Gateway -> Postgres (arc), Gateway <-> Redis -->
+  <line x1="572" y1="238" x2="678" y2="238" stroke="#2563eb" stroke-width="2.4" marker-end="url(#ab)"/>
+  <text x="625" y="228" text-anchor="middle" class="lb">③ status</text>
+  <path d="M470 140 L470 106 L1195 106 L1195 138" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#ao)"/>
+  <text x="640" y="98" text-anchor="middle" class="lb">② session check (Redis DB 0)</text>
+  <path d="M1540 140 L1540 78 L850 78 L850 138" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ap)"/>
+  <text x="1230" y="70" text-anchor="middle" class="lb">verify worker JWT / check revoked (access table)</text>
+  <line x1="1388" y1="335" x2="1322" y2="335" stroke="#7c3aed" stroke-width="2.4" marker-start="url(#ap)" marker-end="url(#ap)"/>
+  <text x="1355" y="325" text-anchor="middle" class="lb">DB 1</text>
 
-  <!-- API -> Redis -->
-  <line x1="800" y1="300" x2="898" y2="300" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-  <text x="849" y="291" text-anchor="middle" class="l">status cache</text>
+  <!-- ============ KAFKA ============ -->
+  <rect x="300" y="450" width="270" height="150" rx="20" fill="#fff" stroke="#4b5563" stroke-width="2.2" filter="url(#sh)"/>
+  <g transform="translate(336 488) scale(1.8)"><use xlink:href="#ic-kafka"/></g>
+  <text x="366" y="486" class="lbl">Apache Kafka</text>
+  <text x="366" y="502" class="sub">Docker container</text>
+  <g transform="translate(548 472) scale(.9)"><use xlink:href="#ic-docker"/></g>
+  <circle cx="320" cy="531" r="3" fill="#4b5563"/><text x="330" y="535" class="sub">topic: workflow-requests</text>
+  <circle cx="320" cy="553" r="3" fill="#4b5563"/><text x="330" y="557" class="sub">5 partitions · 1 consumer group</text>
+  <circle cx="320" cy="575" r="3" fill="#4b5563"/><text x="330" y="579" class="sub">dead-letter topic</text>
 
-  <!-- API -> Postgres (left margin) -->
-  <path d="M60 330 L30 330 L30 880 L58 880" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-  <text transform="translate(18 600) rotate(-90)" text-anchor="middle" class="l">users · tokens · workflow rows</text>
+  <line x1="435" y1="397" x2="435" y2="448" stroke="#16a34a" stroke-width="2.4" marker-end="url(#ag)"/>
+  <text x="445" y="428" class="lb">③ produce workflow id</text>
 
-  <!-- Producer -> Kafka -->
-  <path d="M427 420 L427 455 L145 455 L145 478" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
-  <text x="240" y="448" class="l">publish workflow id</text>
+  <!-- ============ WORKERS ============ -->
+  <text x="690" y="432" class="lbl">Worker replicas · 5 separate containers</text>
 
-  <!-- Redis -->
-  <rect x="900" y="230" width="460" height="130" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="915" y="254" class="c">Redis · container</text>
-  <text x="915" y="278" class="s">• LLM response cache (exact match: hash of model + prompt)</text>
-  <text x="915" y="298" class="s">• Rate-limit counters (per client / tenant)</text>
-  <text x="915" y="318" class="s">• Workflow status cache (read by API)</text>
-  <text x="915" y="342" class="s" fill="#6b7280">fast path, never the source of truth</text>
+  <rect x="690" y="440" width="270" height="56" rx="16" fill="#fff" stroke="#84cc16" stroke-width="2" filter="url(#sh)"/>
+  <g transform="translate(720 468) scale(1.4)"><use xlink:href="#ic-gear"/></g>
+  <text x="748" y="465" class="lbl">Worker 1</text><text x="748" y="483" class="sub">thread pool · HikariCP</text>
+  <g transform="translate(886 459) scale(.9)"><use xlink:href="#ic-heart"/></g><text x="898" y="463" class="sub">heartbeat</text>
+  <g transform="translate(886 480) scale(.9)"><use xlink:href="#ic-lock"/></g><text x="898" y="484" class="sub">fencing</text>
 
-  <!-- Kafka -->
-  <rect x="60" y="480" width="170" height="125" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="145" y="503" text-anchor="middle" class="c">Apache Kafka</text>
-  <text x="145" y="526" text-anchor="middle" class="s">topic: workflow-requests</text>
-  <text x="145" y="544" text-anchor="middle" class="s">5+ partitions</text>
-  <text x="145" y="562" text-anchor="middle" class="s">one consumer group</text>
-  <text x="145" y="580" text-anchor="middle" class="s">dead-letter topic</text>
+  <rect x="690" y="504" width="270" height="56" rx="16" fill="#fff" stroke="#84cc16" stroke-width="2" filter="url(#sh)"/>
+  <g transform="translate(720 532) scale(1.4)"><use xlink:href="#ic-gear"/></g>
+  <text x="748" y="529" class="lbl">Worker 2</text><text x="748" y="547" class="sub">thread pool · HikariCP</text>
+  <g transform="translate(886 523) scale(.9)"><use xlink:href="#ic-heart"/></g><text x="898" y="527" class="sub">heartbeat</text>
+  <g transform="translate(886 544) scale(.9)"><use xlink:href="#ic-lock"/></g><text x="898" y="548" class="sub">fencing</text>
 
-  <!-- Kafka -> Workers -->
-  <line x1="230" y1="560" x2="298" y2="560" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
-  <text x="264" y="552" text-anchor="middle" class="l">consume</text>
+  <rect x="690" y="568" width="270" height="56" rx="16" fill="#fff" stroke="#84cc16" stroke-width="2" filter="url(#sh)"/>
+  <g transform="translate(720 596) scale(1.4)"><use xlink:href="#ic-gear"/></g>
+  <text x="748" y="593" class="lbl">Worker 3</text><text x="748" y="611" class="sub">thread pool · HikariCP</text>
+  <g transform="translate(886 587) scale(.9)"><use xlink:href="#ic-heart"/></g><text x="898" y="591" class="sub">heartbeat</text>
+  <g transform="translate(886 608) scale(.9)"><use xlink:href="#ic-lock"/></g><text x="898" y="612" class="sub">fencing</text>
+
+  <rect x="690" y="632" width="270" height="56" rx="16" fill="#fff" stroke="#84cc16" stroke-width="2" filter="url(#sh)"/>
+  <g transform="translate(720 660) scale(1.4)"><use xlink:href="#ic-gear"/></g>
+  <text x="748" y="657" class="lbl">Worker 4</text><text x="748" y="675" class="sub">thread pool · HikariCP</text>
+  <g transform="translate(886 651) scale(.9)"><use xlink:href="#ic-heart"/></g><text x="898" y="655" class="sub">heartbeat</text>
+  <g transform="translate(886 672) scale(.9)"><use xlink:href="#ic-lock"/></g><text x="898" y="676" class="sub">fencing</text>
+
+  <rect x="690" y="696" width="270" height="56" rx="16" fill="#fff" stroke="#84cc16" stroke-width="2" filter="url(#sh)"/>
+  <g transform="translate(720 724) scale(1.4)"><use xlink:href="#ic-gear"/></g>
+  <text x="748" y="721" class="lbl">Worker 5</text><text x="748" y="739" class="sub">thread pool · HikariCP</text>
+  <g transform="translate(886 715) scale(.9)"><use xlink:href="#ic-heart"/></g><text x="898" y="719" class="sub">heartbeat</text>
+  <g transform="translate(886 736) scale(.9)"><use xlink:href="#ic-lock"/></g><text x="898" y="740" class="sub">fencing</text>
+
+  <!-- Kafka -> workers fan -->
+  <line x1="572" y1="525" x2="688" y2="468" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="572" y1="525" x2="688" y2="532" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="572" y1="525" x2="688" y2="596" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="572" y1="525" x2="688" y2="660" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="572" y1="525" x2="688" y2="724" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="620" y="512" text-anchor="middle" class="lb">consume</text>
 
   <!-- Reaper -->
-  <rect x="60" y="650" width="170" height="75" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
-  <text x="145" y="676" text-anchor="middle" class="c">Reaper Service</text>
-  <text x="145" y="696" text-anchor="middle" class="s">Spring Boot · scheduled job</text>
-  <text x="145" y="712" text-anchor="middle" class="s">finds expired leases</text>
-  <line x1="145" y1="650" x2="145" y2="607" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
-  <text x="153" y="632" class="l">requeue</text>
-  <line x1="145" y1="725" x2="145" y2="808" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
-  <text x="153" y="772" class="l">scan expired leases</text>
+  <rect x="690" y="790" width="270" height="84" rx="16" fill="#fff" stroke="#9ca3af" stroke-width="2" filter="url(#sh)"/>
+  <g transform="translate(726 832) scale(1.5)"><use xlink:href="#ic-recycle"/></g>
+  <text x="755" y="822" class="lbl">Reaper</text>
+  <text x="755" y="840" class="sub">Docker container · Spring Boot</text>
+  <text x="755" y="858" class="sub">scans leases · requeues work</text>
+  <path d="M690 832 L430 832 L430 602" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+  <text x="440" y="720" class="lb">requeue expired leases</text>
 
-  <!-- Service token path -->
-  <line x1="700" y1="480" x2="700" y2="432" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ao)"/>
-  <text x="708" y="462" class="l">get SERVICE JWT</text>
+  <!-- Shared worker bus (all replicas + reaper) -->
+  <line x1="985" y1="468" x2="985" y2="832" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+  <line x1="960" y1="468" x2="985" y2="468" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="960" y1="532" x2="985" y2="532" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="960" y1="596" x2="985" y2="596" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="960" y1="660" x2="985" y2="660" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="960" y1="724" x2="985" y2="724" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="960" y1="832" x2="985" y2="832" stroke="#9ca3af" stroke-width="3" stroke-dasharray="5 3"/>
+  <line x1="985" y1="468" x2="985" y2="398" stroke="#2563eb" stroke-width="2.4" marker-end="url(#ab)"/>
+  <text x="997" y="436" class="lb">⑤ lease · heartbeat · checkpoint · status</text>
+  <line x1="987" y1="470" x2="1388" y2="470" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ap)"/>
+  <text x="1190" y="460" text-anchor="middle" class="lb">④ HTTP + service JWT</text>
 
-  <!-- Workers -->
-  <rect x="300" y="480" width="500" height="270" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="315" y="503" class="c">Worker Service · Spring Boot · 3–5 replicas (containers)</text>
+  <!-- ============ LLM GATEWAY ============ -->
+  <rect x="1390" y="140" width="300" height="360" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="2.2" filter="url(#sh)"/>
+  <g transform="translate(1428 180) scale(1.9)"><use xlink:href="#ic-fastapi"/></g>
+  <text x="1462" y="176" class="lbl">LLM Gateway</text>
+  <text x="1462" y="192" class="sub">FastAPI · Docker container</text>
+  <g transform="translate(1668 162) scale(.9)"><use xlink:href="#ic-docker"/></g>
 
-  <rect x="315" y="515" width="150" height="165" rx="8" class="box"/>
-  <text x="327" y="536" class="h">Worker 1</text>
-  <text x="327" y="560" class="s">Kafka consumer</text>
-  <text x="327" y="579" class="s">Thread pool (N workflows)</text>
-  <text x="327" y="598" class="s">Heartbeat thread</text>
-  <text x="327" y="617" class="s">HikariCP connection pool</text>
-  <text x="327" y="636" class="s">Step runner, 5 steps</text>
-  <text x="327" y="655" class="s">Idempotent step keys</text>
+  <g transform="translate(1420 225)"><use xlink:href="#ic-key"/></g>
+  <text x="1445" y="223" class="tt">JWT verify</text><text x="1445" y="238" class="sub">SERVICE role · checks revoked workers</text>
+  <g transform="translate(1420 280)"><use xlink:href="#ic-gauge"/></g>
+  <text x="1445" y="278" class="tt">Rate limiter</text><text x="1445" y="293" class="sub">per client · counters in Redis DB 1</text>
+  <g transform="translate(1420 335) scale(.9)"><use xlink:href="#ic-redis"/></g>
+  <text x="1445" y="333" class="tt">Exact-match cache</text><text x="1445" y="348" class="sub">TTL · stored in Redis DB 1</text>
+  <g transform="translate(1420 390)"><use xlink:href="#ic-router"/></g>
+  <text x="1445" y="388" class="tt">Router · timeout · retry</text><text x="1445" y="403" class="sub">backoff · picks a model instance</text>
+  <g transform="translate(1420 445)"><use xlink:href="#ic-breaker"/></g>
+  <text x="1445" y="443" class="tt">Circuit breaker · failover</text><text x="1445" y="458" class="sub">falls back to the other Ollama</text>
+  <path d="M1668 400 A9 9 0 1 1 1664 392" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
 
-  <rect x="475" y="515" width="150" height="165" rx="8" class="box"/>
-  <text x="487" y="536" class="h">Worker 2</text>
-  <text x="487" y="560" class="s">Kafka consumer</text>
-  <text x="487" y="579" class="s">Thread pool (N workflows)</text>
-  <text x="487" y="598" class="s">Heartbeat thread</text>
-  <text x="487" y="617" class="s">HikariCP connection pool</text>
-  <text x="487" y="636" class="s">Step runner, 5 steps</text>
-  <text x="487" y="655" class="s">Idempotent step keys</text>
+  <!-- Gateway -> Ollama -->
+  <line x1="1460" y1="502" x2="1460" y2="598" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ap)"/>
+  <line x1="1620" y1="502" x2="1620" y2="598" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ap)"/>
 
-  <rect x="635" y="515" width="150" height="165" rx="8" class="box"/>
-  <text x="647" y="536" class="h">Worker N</text>
-  <text x="647" y="560" class="s">Kafka consumer</text>
-  <text x="647" y="579" class="s">Thread pool (N workflows)</text>
-  <text x="647" y="598" class="s">Heartbeat thread</text>
-  <text x="647" y="617" class="s">HikariCP connection pool</text>
-  <text x="647" y="636" class="s">Step runner, 5 steps</text>
-  <text x="647" y="655" class="s">Idempotent step keys</text>
+  <rect x="1390" y="600" width="140" height="100" rx="16" fill="#fff" stroke="#d97706" stroke-width="2" filter="url(#sh)"/>
+  <g transform="translate(1424 636) scale(1.7)"><use xlink:href="#ic-ollama"/></g>
+  <text x="1450" y="634" class="lbl">Ollama #1</text>
+  <text x="1408" y="670" class="sub">Docker container</text>
+  <text x="1408" y="686" class="sub">local small LLM</text>
+  <g transform="translate(1512 616) scale(.7)"><use xlink:href="#ic-docker"/></g>
 
-  <text x="550" y="708" text-anchor="middle" class="s">Same image × N replicas, one Kafka consumer group</text>
-  <text x="550" y="728" text-anchor="middle" class="s">Per workflow: take lease → run steps → checkpoint each step → release</text>
+  <rect x="1550" y="600" width="140" height="100" rx="16" fill="#fff" stroke="#d97706" stroke-width="2" filter="url(#sh)"/>
+  <g transform="translate(1584 636) scale(1.7)"><use xlink:href="#ic-ollama"/></g>
+  <text x="1610" y="634" class="lbl">Ollama #2</text>
+  <text x="1568" y="670" class="sub">Docker container</text>
+  <text x="1568" y="686" class="sub">local small LLM</text>
+  <g transform="translate(1672 616) scale(.7)"><use xlink:href="#ic-docker"/></g>
 
-  <!-- Workers -> Postgres -->
-  <line x1="550" y1="750" x2="550" y2="808" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
-  <text x="560" y="784" class="l">lease · heartbeat · checkpoint</text>
+  <path d="M1460 702 C1460 740 1620 740 1620 702" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-dasharray="6 4" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="1540" y="746" text-anchor="middle" class="lb">failover</text>
 
-  <!-- Workers -> Gateway -->
-  <line x1="800" y1="600" x2="898" y2="600" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
-  <text x="849" y="590" text-anchor="middle" class="l">HTTP +</text>
-  <text x="849" y="619" text-anchor="middle" class="l">service JWT</text>
+  <!-- MCP + EDGAR -->
+  <rect x="1390" y="780" width="300" height="90" rx="16" fill="#fff" stroke="#374151" stroke-width="2" filter="url(#sh)"/>
+  <g transform="translate(1426 816) scale(1.7)"><use xlink:href="#ic-mcp"/></g>
+  <text x="1456" y="812" class="lbl">MCP Server</text>
+  <text x="1456" y="830" class="sub">Docker container · EDGAR tools</text>
+  <text x="1456" y="848" class="sub">filings · company facts</text>
+  <g transform="translate(1668 800) scale(.8)"><use xlink:href="#ic-docker"/></g>
+  <path d="M1690 270 L1710 270 L1710 825 L1692 825" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ap)"/>
+  <line x1="1540" y1="872" x2="1540" y2="913" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ap)"/>
+  <rect x="1390" y="915" width="300" height="70" rx="16" fill="#f9fafb" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+  <g transform="translate(1426 950) scale(1.6)"><use xlink:href="#ic-cloud"/></g>
+  <text x="1456" y="947" class="lbl">SEC EDGAR</text>
+  <text x="1456" y="965" class="sub">external public data</text>
 
-  <!-- Postgres -->
-  <rect x="60" y="810" width="740" height="140" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="75" y="833" class="c">PostgreSQL · container + volume (state store, source of truth)</text>
+  <!-- ============ STEPS LIST ============ -->
+  <text x="1010" y="548" class="lbl">Each worker runs these, in order</text>
+  <circle cx="1035" cy="590" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="1035" y="595" text-anchor="middle" class="tt">1</text>
+  <text x="1065" y="587" class="tt">Fetch</text><text x="1065" y="602" class="sub">filings from EDGAR (via MCP)</text>
+  <line x1="1035" y1="607" x2="1035" y2="628" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <circle cx="1035" cy="645" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="1035" y="650" text-anchor="middle" class="tt">2</text>
+  <text x="1065" y="642" class="tt">Financials</text><text x="1065" y="657" class="sub">company facts from EDGAR</text>
+  <line x1="1035" y1="662" x2="1035" y2="683" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <circle cx="1035" cy="700" r="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="1035" y="705" text-anchor="middle" class="tt">3</text>
+  <text x="1065" y="697" class="tt">Extract</text><text x="1065" y="712" class="sub">LLM pulls key risks (gateway)</text>
+  <line x1="1035" y1="717" x2="1035" y2="738" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+  <circle cx="1035" cy="755" r="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="1035" y="760" text-anchor="middle" class="tt">4</text>
+  <text x="1065" y="752" class="tt">Assess</text><text x="1065" y="767" class="sub">LLM writes a risk summary</text>
+  <line x1="1035" y1="772" x2="1035" y2="793" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+  <circle cx="1035" cy="810" r="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="1035" y="815" text-anchor="middle" class="tt">5</text>
+  <text x="1065" y="807" class="tt">Draft</text><text x="1065" y="822" class="sub">LLM drafts report, READY_FOR_REVIEW</text>
+  <path d="M1326 705 A9 9 0 1 1 1322 697" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/><text x="1340" y="702" class="sub">retry</text>
+  <path d="M1326 760 A9 9 0 1 1 1322 752" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/><text x="1340" y="757" class="sub">retry</text>
+  <path d="M1326 815 A9 9 0 1 1 1322 807" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/><text x="1340" y="812" class="sub">retry</text>
+  <text x="1010" y="858" class="sub">checkpoint saved to Agent state after every step</text>
 
-  <rect x="75" y="850" width="130" height="64" rx="6" class="box"/>
-  <text x="85" y="868" class="h" font-size="12">users</text>
-  <text x="85" y="885" class="s" font-size="10.5">email · pw hash · role</text>
-  <rect x="218" y="850" width="130" height="64" rx="6" class="box"/>
-  <text x="228" y="868" class="h" font-size="12">refresh_tokens</text>
-  <text x="228" y="885" class="s" font-size="10.5">hashed token · expiry</text>
-  <rect x="361" y="850" width="130" height="64" rx="6" class="box"/>
-  <text x="371" y="868" class="h" font-size="12">workflows</text>
-  <text x="371" y="885" class="s" font-size="10.5">owner_id · status</text>
-  <text x="371" y="900" class="s" font-size="10.5">lease · fencing token</text>
-  <rect x="504" y="850" width="130" height="64" rx="6" class="box"/>
-  <text x="514" y="868" class="h" font-size="12">steps</text>
-  <text x="514" y="885" class="s" font-size="10.5">step output (checkpoint)</text>
-  <text x="514" y="900" class="s" font-size="10.5">unique(workflow, step)</text>
-  <rect x="647" y="850" width="130" height="64" rx="6" class="box"/>
-  <text x="657" y="868" class="h" font-size="12">events</text>
-  <text x="657" y="885" class="s" font-size="10.5">append-only audit log</text>
+  <!-- ============ REQUEST PATH ============ -->
+  <rect x="40" y="440" width="230" height="190" rx="22" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="58" y="466" class="lbl">Request path</text>
+  <text x="58" y="492" class="sub">① User request via Swagger UI</text>
+  <text x="58" y="517" class="sub">② API checks session (Redis)</text>
+  <text x="58" y="542" class="sub">③ API saves status, produces id</text>
+  <text x="58" y="567" class="sub">④ Worker calls gateway (JWT)</text>
+  <text x="58" y="592" class="sub">⑤ Worker writes checkpoints</text>
+  <text x="58" y="617" class="sub">   and status to PostgreSQL</text>
 
-  <!-- LLM Gateway -->
-  <rect x="900" y="480" width="460" height="255" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="915" y="503" class="c">LLM Gateway · Python FastAPI · container (single entry point)</text>
+  <!-- ============ LEGEND ============ -->
+  <rect x="40" y="660" width="230" height="215" rx="22" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="58" y="686" class="lbl">Legend</text>
+  <line x1="58" y1="708" x2="92" y2="708" stroke="#2563eb" stroke-width="2.6"/><text x="100" y="712" class="sub">HTTP / DB read-write</text>
+  <line x1="58" y1="732" x2="92" y2="732" stroke="#ea580c" stroke-width="2.6"/><text x="100" y="736" class="sub">Session / JWT auth</text>
+  <line x1="58" y1="756" x2="92" y2="756" stroke="#16a34a" stroke-width="2.6"/><text x="100" y="760" class="sub">Kafka message</text>
+  <line x1="58" y1="780" x2="92" y2="780" stroke="#7c3aed" stroke-width="2.6"/><text x="100" y="784" class="sub">LLM / tool call</text>
+  <line x1="58" y1="804" x2="92" y2="804" stroke="#6b7280" stroke-width="2.6" stroke-dasharray="6 4"/><text x="100" y="808" class="sub">requeue / failover</text>
+  <path d="M80 832 A9 9 0 1 1 76 824" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/><text x="100" y="832" class="sub">retry with backoff</text>
+  <g transform="translate(75 853) scale(.9)"><use xlink:href="#ic-docker"/></g><text x="100" y="857" class="sub">separate container</text>
 
-  <rect x="915" y="520" width="210" height="44" rx="6" class="box"/>
-  <text x="927" y="538" class="h" font-size="12">1 · JWT verify</text>
-  <text x="927" y="554" class="s" font-size="11">SERVICE role only</text>
-  <rect x="1135" y="520" width="210" height="44" rx="6" class="box"/>
-  <text x="1147" y="538" class="h" font-size="12">2 · Rate limiter</text>
-  <text x="1147" y="554" class="s" font-size="11">per client, Redis counters</text>
-  <rect x="915" y="575" width="210" height="44" rx="6" class="box"/>
-  <text x="927" y="593" class="h" font-size="12">3 · Response cache</text>
-  <text x="927" y="609" class="s" font-size="11">exact match, Redis</text>
-  <rect x="1135" y="575" width="210" height="44" rx="6" class="box"/>
-  <text x="1147" y="593" class="h" font-size="12">4 · Router</text>
-  <text x="1147" y="609" class="s" font-size="11">timeout · retry with backoff</text>
-  <rect x="915" y="630" width="210" height="44" rx="6" class="box"/>
-  <text x="927" y="648" class="h" font-size="12">5 · Circuit breaker</text>
-  <text x="927" y="664" class="s" font-size="11">failover between instances</text>
-  <rect x="1135" y="630" width="210" height="44" rx="6" class="box"/>
-  <text x="1147" y="648" class="h" font-size="12">6 · MCP tools</text>
-  <text x="1147" y="664" class="s" font-size="11">filings + company facts</text>
-  <text x="1130" y="712" text-anchor="middle" class="s" fill="#6b7280">Workers never call models directly, only through this gateway</text>
+  <!-- ============ FAILURE TOLERANCE STRIP ============ -->
+  <rect x="30" y="1030" width="1660" height="92" rx="30" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="55" y="1080" class="lbl">Failure tolerance</text>
 
-  <!-- Gateway <-> Redis -->
-  <line x1="1130" y1="480" x2="1130" y2="362" stroke="#7c3aed" stroke-width="2" marker-start="url(#ap)" marker-end="url(#ap)"/>
-  <text x="1140" y="425" class="l">cache + rate-limit counters</text>
+  <g transform="translate(285 1076) scale(1.3)" filter="url(#sh)"><use xlink:href="#ic-gear"/></g>
+  <text x="313" y="1071" class="tt">1 · Claim</text><text x="313" y="1088" class="sub">atomic UPDATE sets the lease,</text><text x="313" y="1103" class="sub">fencing token goes up by one</text>
 
-  <!-- Gateway -> Ollama / EDGAR -->
-  <line x1="970" y1="735" x2="970" y2="798" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
-  <line x1="1130" y1="735" x2="1130" y2="798" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
-  <line x1="1290" y1="735" x2="1290" y2="798" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
-  <text x="1050" y="772" text-anchor="middle" class="l">failover</text>
-  <text x="1298" y="772" class="l">MCP tool call</text>
+  <g transform="translate(655 1076) scale(1.5)"><use xlink:href="#ic-heart"/></g>
+  <text x="683" y="1071" class="tt">2 · Heartbeat</text><text x="683" y="1088" class="sub">a background thread renews</text><text x="683" y="1103" class="sub">the lease every ~10 seconds</text>
 
-  <rect x="900" y="800" width="140" height="72" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-  <text x="970" y="826" text-anchor="middle" class="h">Ollama #1</text>
-  <text x="970" y="845" text-anchor="middle" class="s">local small LLM</text>
-  <text x="970" y="861" text-anchor="middle" class="s">container</text>
-  <rect x="1060" y="800" width="140" height="72" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-  <text x="1130" y="826" text-anchor="middle" class="h">Ollama #2</text>
-  <text x="1130" y="845" text-anchor="middle" class="s">local small LLM</text>
-  <text x="1130" y="861" text-anchor="middle" class="s">container</text>
-  <rect x="1220" y="800" width="140" height="72" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 3"/>
-  <text x="1290" y="826" text-anchor="middle" class="h">SEC EDGAR</text>
-  <text x="1290" y="845" text-anchor="middle" class="s">external public API</text>
+  <g transform="translate(1025 1076) scale(1.5)"><use xlink:href="#ic-lock"/></g>
+  <text x="1053" y="1071" class="tt">3 · Checkpoint</text><text x="1053" y="1088" class="sub">step output saved in a transaction,</text><text x="1053" y="1103" class="sub">stale token writes are rejected</text>
 
-  <!-- Footer strip -->
-  <rect x="60" y="975" width="1300" height="46" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
-  <text x="710" y="996" text-anchor="middle" class="s" font-weight="600">Docker Compose: api ×1 · worker ×3–5 · reaper ×1 · llm-gateway ×1 · postgres · kafka · redis · ollama ×2</text>
-  <text x="710" y="1012" text-anchor="middle" class="s">Auth: user JWT (access + refresh) for people · SERVICE JWT for worker → gateway · roles ADMIN / USER / SERVICE</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0OTJkNWYzMy0zMjdkLTRlMjQtOGE3NS0zYmFkNjVhZThmYzYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLQkV5IIobUGvnyTP+MpwwkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphNTdkOTQ2Mi1iODJlLTQ1NmUtOTIxOS1hNTg5NzI0ODYzYzBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonwKSrkGWMqRIwWitS97KnAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggwgzCWA6fGZEZ2KAWpH1JRMcsKdP62qPjTY+VjVhmVuekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJa4CW+B8hdM/qwv37tEGv0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGdeV1yVBT3dyu7ld1kJgdYhSgEeqXXsdW3X0ICv5TLcZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUHhZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ5MmQ1ZjMzLTMyN2QtNGUyNC04YTc1LTNiYWQ2NWFlOGZjNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFjMGE4YTVlLTIxZjktNGVkNy1hNmFlLTgyZjVkMmVlMGQ5NHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDCDMJYDp8ZkRnYoBakfUlExywp0/rao+NNj5WNWGZW56JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggYwzM7neVPixOZKk3e0jXN8ncLEBA+NDrZjhVGVnq+2qiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggu3fhhaBoiegF5sNetbDeBvmhoDOkqfR04iSppa7MqVh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGT5+snW8QQR5Bpj9XdXuuAOiT0nql85OzOEz+bZt6hzjQ8gffHsBmALCo9MfKuOiRNdshOwFg2upSr5O+WvJeY=</c2pa:manifest></metadata></svg>
+  <g transform="translate(1395 1076) scale(1.3)" filter="url(#sh)"><use xlink:href="#ic-recycle"/></g>
+  <text x="1423" y="1071" class="tt">4 · Recover</text><text x="1423" y="1088" class="sub">lease expires, Reaper requeues,</text><text x="1423" y="1103" class="sub">another worker resumes the steps</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5OTI5YzM0Mi03MGI5LTQ4MDMtOGMzMC1lMGJhNzZkMzVkMmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOXU+hW2wMa9wFmNqurXEZQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiZDJhZDI3My03Y2ZmLTQwZDQtOTViMC00OTZlMWM2OTM2ODdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoew/uEMxD93S/R/7B69M74gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggsw/bMVfKIbndHlgdJBuITz+GzK2ZgC1cXnc5HW5G5bWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaM0TD3uXcdjf7nL0FuWazLMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIA/vxB9C2N/kfOjpNIxfVXA1w37l3WF6IU330PqEztISZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GW8pZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk5MjljMzQyLTcwYjktNDgwMy04YzMwLWUwYmE3NmQzNWQyZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI5MDJhNGIzLWM3MjktNGUzNi04OTcwLWNlMzg2ZWZlNzBjZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCzD9sxV8ohud0eWB0kG4hPP4bMrZmALVxedzkdbkbltaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggnPGstdZuFC81DC2jyovNQz7zDBzcXGE07vGJnuHlyo6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggp2Jxq+y3usueHLrMKn/6w+n6E+wPwtnNtEHzy513zbR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDd/Eb2Uqgr1D3BjIoypWc+QNT4HCIl9RKFOsDHz4kLgYIQilySHAf3EQZt5He68zkoS/xjGhoXlOBtGuSiqhF0=</c2pa:manifest></metadata></svg>
