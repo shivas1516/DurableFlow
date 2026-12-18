@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1040" width="1400" height="1040" font-family="-apple-system, 'Segoe UI', Roboto, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ea580c"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/></marker>
+    <style>
+      .h { font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .s { font-size: 11.5px; fill: #374151; }
+      .c { font-size: 13px; font-weight: 700; fill: #1f2937; }
+      .l { font-size: 11px; fill: #374151; font-style: italic; }
+      .box { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1040" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="700" y="30" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">DurableFlow · High-Level Design (HLD)</text>
+  <text x="700" y="50" text-anchor="middle" font-size="12.5" fill="#4b5563">Distributed AI workflow orchestrator · Spring Boot · Kafka · PostgreSQL · Redis · FastAPI gateway · Ollama · Docker Compose</text>
+
+  <!-- Legend -->
+  <rect x="900" y="68" width="460" height="108" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="915" y="90" class="c">Legend</text>
+  <line x1="915" y1="108" x2="950" y2="108" stroke="#2563eb" stroke-width="2.5"/><text x="958" y="112" class="s">HTTP request / DB write</text>
+  <line x1="915" y1="132" x2="950" y2="132" stroke="#ea580c" stroke-width="2.5"/><text x="958" y="136" class="s">JWT auth / token issue</text>
+  <line x1="915" y1="156" x2="950" y2="156" stroke="#16a34a" stroke-width="2.5"/><text x="958" y="160" class="s">Kafka messages</text>
+  <line x1="1135" y1="108" x2="1170" y2="108" stroke="#7c3aed" stroke-width="2.5"/><text x="1178" y="112" class="s">LLM / tool calls</text>
+  <line x1="1135" y1="132" x2="1170" y2="132" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="6 4"/><text x="1178" y="136" class="s">Failure recovery</text>
+
+  <!-- Actors -->
+  <rect x="60" y="72" width="130" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="125" y="91" text-anchor="middle" class="h">Admin</text>
+  <text x="125" y="107" text-anchor="middle" class="s">ROLE_ADMIN</text>
+  <rect x="60" y="124" width="130" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="125" y="143" text-anchor="middle" class="h">User</text>
+  <text x="125" y="159" text-anchor="middle" class="s">ROLE_USER</text>
+
+  <!-- Swagger -->
+  <rect x="330" y="85" width="230" height="70" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3"/>
+  <text x="445" y="110" text-anchor="middle" class="h">Swagger UI / Web Client</text>
+  <text x="445" y="129" text-anchor="middle" class="s">register · login · logout</text>
+  <text x="445" y="145" text-anchor="middle" class="s">paste access token, submit ticker</text>
+
+  <line x1="190" y1="94" x2="328" y2="112" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="190" y1="146" x2="328" y2="128" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+  <line x1="445" y1="155" x2="445" y2="233" stroke="#ea580c" stroke-width="2" marker-end="url(#ao)"/>
+  <text x="455" y="185" class="l">HTTPS · Bearer JWT</text>
+  <line x1="345" y1="155" x2="200" y2="233" stroke="#ea580c" stroke-width="2" marker-end="url(#ao)"/>
+  <text x="95" y="188" class="l">login / logout</text>
+
+  <!-- API Service -->
+  <rect x="60" y="195" width="740" height="235" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="75" y="219" class="c">API Service · Java Spring Boot · container (stateless)</text>
+
+  <rect x="75" y="235" width="225" height="185" rx="8" class="box"/>
+  <text x="87" y="257" class="h">Auth &amp; Session</text>
+  <text x="87" y="279" class="s">POST /auth/register</text>
+  <text x="87" y="298" class="s">POST /auth/login</text>
+  <text x="87" y="317" class="s">POST /auth/refresh · /logout</text>
+  <text x="87" y="336" class="s">BCrypt password hash</text>
+  <text x="87" y="355" class="s">Access JWT (15 min) + refresh token</text>
+  <text x="87" y="374" class="s">POST /auth/service-token (workers)</text>
+  <text x="87" y="398" class="s" fill="#6b7280">users · refresh_tokens tables</text>
+
+  <rect x="315" y="235" width="225" height="85" rx="8" class="box"/>
+  <text x="327" y="256" class="h">JWT Filter + RBAC</text>
+  <text x="327" y="274" class="s">ADMIN: users + all workflows</text>
+  <text x="327" y="290" class="s">USER: own workflows only</text>
+  <text x="327" y="306" class="s">SERVICE: worker → gateway</text>
+
+  <rect x="315" y="335" width="225" height="85" rx="8" class="box"/>
+  <text x="327" y="356" class="h">Kafka Producer</text>
+  <text x="327" y="378" class="s">publish workflow id</text>
+  <text x="327" y="396" class="s">after the DB insert (status pending)</text>
+
+  <rect x="545" y="235" width="240" height="185" rx="8" class="box"/>
+  <text x="557" y="257" class="h">Workflow API</text>
+  <text x="557" y="279" class="s">POST /workflows {ticker}</text>
+  <text x="557" y="298" class="s">GET /workflows/{id} status</text>
+  <text x="557" y="317" class="s">GET report (owner only)</text>
+  <text x="557" y="342" class="s" font-weight="600">Admin only:</text>
+  <text x="557" y="360" class="s">POST /admin/users (user or admin)</text>
+  <text x="557" y="378" class="s">list all workflows, worker status</text>
+
+  <!-- API -> Redis -->
+  <line x1="800" y1="300" x2="898" y2="300" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="849" y="291" text-anchor="middle" class="l">status cache</text>
+
+  <!-- API -> Postgres (left margin) -->
+  <path d="M60 330 L30 330 L30 880 L58 880" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+  <text transform="translate(18 600) rotate(-90)" text-anchor="middle" class="l">users · tokens · workflow rows</text>
+
+  <!-- Producer -> Kafka -->
+  <path d="M427 420 L427 455 L145 455 L145 478" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="240" y="448" class="l">publish workflow id</text>
+
+  <!-- Redis -->
+  <rect x="900" y="230" width="460" height="130" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="915" y="254" class="c">Redis · container</text>
+  <text x="915" y="278" class="s">• LLM response cache (exact match: hash of model + prompt)</text>
+  <text x="915" y="298" class="s">• Rate-limit counters (per client / tenant)</text>
+  <text x="915" y="318" class="s">• Workflow status cache (read by API)</text>
+  <text x="915" y="342" class="s" fill="#6b7280">fast path, never the source of truth</text>
+
+  <!-- Kafka -->
+  <rect x="60" y="480" width="170" height="125" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="145" y="503" text-anchor="middle" class="c">Apache Kafka</text>
+  <text x="145" y="526" text-anchor="middle" class="s">topic: workflow-requests</text>
+  <text x="145" y="544" text-anchor="middle" class="s">5+ partitions</text>
+  <text x="145" y="562" text-anchor="middle" class="s">one consumer group</text>
+  <text x="145" y="580" text-anchor="middle" class="s">dead-letter topic</text>
+
+  <!-- Kafka -> Workers -->
+  <line x1="230" y1="560" x2="298" y2="560" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="264" y="552" text-anchor="middle" class="l">consume</text>
+
+  <!-- Reaper -->
+  <rect x="60" y="650" width="170" height="75" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="145" y="676" text-anchor="middle" class="c">Reaper Service</text>
+  <text x="145" y="696" text-anchor="middle" class="s">Spring Boot · scheduled job</text>
+  <text x="145" y="712" text-anchor="middle" class="s">finds expired leases</text>
+  <line x1="145" y1="650" x2="145" y2="607" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+  <text x="153" y="632" class="l">requeue</text>
+  <line x1="145" y1="725" x2="145" y2="808" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+  <text x="153" y="772" class="l">scan expired leases</text>
+
+  <!-- Service token path -->
+  <line x1="700" y1="480" x2="700" y2="432" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ao)"/>
+  <text x="708" y="462" class="l">get SERVICE JWT</text>
+
+  <!-- Workers -->
+  <rect x="300" y="480" width="500" height="270" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="315" y="503" class="c">Worker Service · Spring Boot · 3–5 replicas (containers)</text>
+
+  <rect x="315" y="515" width="150" height="165" rx="8" class="box"/>
+  <text x="327" y="536" class="h">Worker 1</text>
+  <text x="327" y="560" class="s">Kafka consumer</text>
+  <text x="327" y="579" class="s">Thread pool (N workflows)</text>
+  <text x="327" y="598" class="s">Heartbeat thread</text>
+  <text x="327" y="617" class="s">HikariCP connection pool</text>
+  <text x="327" y="636" class="s">Step runner, 5 steps</text>
+  <text x="327" y="655" class="s">Idempotent step keys</text>
+
+  <rect x="475" y="515" width="150" height="165" rx="8" class="box"/>
+  <text x="487" y="536" class="h">Worker 2</text>
+  <text x="487" y="560" class="s">Kafka consumer</text>
+  <text x="487" y="579" class="s">Thread pool (N workflows)</text>
+  <text x="487" y="598" class="s">Heartbeat thread</text>
+  <text x="487" y="617" class="s">HikariCP connection pool</text>
+  <text x="487" y="636" class="s">Step runner, 5 steps</text>
+  <text x="487" y="655" class="s">Idempotent step keys</text>
+
+  <rect x="635" y="515" width="150" height="165" rx="8" class="box"/>
+  <text x="647" y="536" class="h">Worker N</text>
+  <text x="647" y="560" class="s">Kafka consumer</text>
+  <text x="647" y="579" class="s">Thread pool (N workflows)</text>
+  <text x="647" y="598" class="s">Heartbeat thread</text>
+  <text x="647" y="617" class="s">HikariCP connection pool</text>
+  <text x="647" y="636" class="s">Step runner, 5 steps</text>
+  <text x="647" y="655" class="s">Idempotent step keys</text>
+
+  <text x="550" y="708" text-anchor="middle" class="s">Same image × N replicas, one Kafka consumer group</text>
+  <text x="550" y="728" text-anchor="middle" class="s">Per workflow: take lease → run steps → checkpoint each step → release</text>
+
+  <!-- Workers -> Postgres -->
+  <line x1="550" y1="750" x2="550" y2="808" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="560" y="784" class="l">lease · heartbeat · checkpoint</text>
+
+  <!-- Workers -> Gateway -->
+  <line x1="800" y1="600" x2="898" y2="600" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+  <text x="849" y="590" text-anchor="middle" class="l">HTTP +</text>
+  <text x="849" y="619" text-anchor="middle" class="l">service JWT</text>
+
+  <!-- Postgres -->
+  <rect x="60" y="810" width="740" height="140" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="75" y="833" class="c">PostgreSQL · container + volume (state store, source of truth)</text>
+
+  <rect x="75" y="850" width="130" height="64" rx="6" class="box"/>
+  <text x="85" y="868" class="h" font-size="12">users</text>
+  <text x="85" y="885" class="s" font-size="10.5">email · pw hash · role</text>
+  <rect x="218" y="850" width="130" height="64" rx="6" class="box"/>
+  <text x="228" y="868" class="h" font-size="12">refresh_tokens</text>
+  <text x="228" y="885" class="s" font-size="10.5">hashed token · expiry</text>
+  <rect x="361" y="850" width="130" height="64" rx="6" class="box"/>
+  <text x="371" y="868" class="h" font-size="12">workflows</text>
+  <text x="371" y="885" class="s" font-size="10.5">owner_id · status</text>
+  <text x="371" y="900" class="s" font-size="10.5">lease · fencing token</text>
+  <rect x="504" y="850" width="130" height="64" rx="6" class="box"/>
+  <text x="514" y="868" class="h" font-size="12">steps</text>
+  <text x="514" y="885" class="s" font-size="10.5">step output (checkpoint)</text>
+  <text x="514" y="900" class="s" font-size="10.5">unique(workflow, step)</text>
+  <rect x="647" y="850" width="130" height="64" rx="6" class="box"/>
+  <text x="657" y="868" class="h" font-size="12">events</text>
+  <text x="657" y="885" class="s" font-size="10.5">append-only audit log</text>
+
+  <!-- LLM Gateway -->
+  <rect x="900" y="480" width="460" height="255" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="915" y="503" class="c">LLM Gateway · Python FastAPI · container (single entry point)</text>
+
+  <rect x="915" y="520" width="210" height="44" rx="6" class="box"/>
+  <text x="927" y="538" class="h" font-size="12">1 · JWT verify</text>
+  <text x="927" y="554" class="s" font-size="11">SERVICE role only</text>
+  <rect x="1135" y="520" width="210" height="44" rx="6" class="box"/>
+  <text x="1147" y="538" class="h" font-size="12">2 · Rate limiter</text>
+  <text x="1147" y="554" class="s" font-size="11">per client, Redis counters</text>
+  <rect x="915" y="575" width="210" height="44" rx="6" class="box"/>
+  <text x="927" y="593" class="h" font-size="12">3 · Response cache</text>
+  <text x="927" y="609" class="s" font-size="11">exact match, Redis</text>
+  <rect x="1135" y="575" width="210" height="44" rx="6" class="box"/>
+  <text x="1147" y="593" class="h" font-size="12">4 · Router</text>
+  <text x="1147" y="609" class="s" font-size="11">timeout · retry with backoff</text>
+  <rect x="915" y="630" width="210" height="44" rx="6" class="box"/>
+  <text x="927" y="648" class="h" font-size="12">5 · Circuit breaker</text>
+  <text x="927" y="664" class="s" font-size="11">failover between instances</text>
+  <rect x="1135" y="630" width="210" height="44" rx="6" class="box"/>
+  <text x="1147" y="648" class="h" font-size="12">6 · MCP tools</text>
+  <text x="1147" y="664" class="s" font-size="11">filings + company facts</text>
+  <text x="1130" y="712" text-anchor="middle" class="s" fill="#6b7280">Workers never call models directly, only through this gateway</text>
+
+  <!-- Gateway <-> Redis -->
+  <line x1="1130" y1="480" x2="1130" y2="362" stroke="#7c3aed" stroke-width="2" marker-start="url(#ap)" marker-end="url(#ap)"/>
+  <text x="1140" y="425" class="l">cache + rate-limit counters</text>
+
+  <!-- Gateway -> Ollama / EDGAR -->
+  <line x1="970" y1="735" x2="970" y2="798" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+  <line x1="1130" y1="735" x2="1130" y2="798" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+  <line x1="1290" y1="735" x2="1290" y2="798" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+  <text x="1050" y="772" text-anchor="middle" class="l">failover</text>
+  <text x="1298" y="772" class="l">MCP tool call</text>
+
+  <rect x="900" y="800" width="140" height="72" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="970" y="826" text-anchor="middle" class="h">Ollama #1</text>
+  <text x="970" y="845" text-anchor="middle" class="s">local small LLM</text>
+  <text x="970" y="861" text-anchor="middle" class="s">container</text>
+  <rect x="1060" y="800" width="140" height="72" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="1130" y="826" text-anchor="middle" class="h">Ollama #2</text>
+  <text x="1130" y="845" text-anchor="middle" class="s">local small LLM</text>
+  <text x="1130" y="861" text-anchor="middle" class="s">container</text>
+  <rect x="1220" y="800" width="140" height="72" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="1290" y="826" text-anchor="middle" class="h">SEC EDGAR</text>
+  <text x="1290" y="845" text-anchor="middle" class="s">external public API</text>
+
+  <!-- Footer strip -->
+  <rect x="60" y="975" width="1300" height="46" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
+  <text x="710" y="996" text-anchor="middle" class="s" font-weight="600">Docker Compose: api ×1 · worker ×3–5 · reaper ×1 · llm-gateway ×1 · postgres · kafka · redis · ollama ×2</text>
+  <text x="710" y="1012" text-anchor="middle" class="s">Auth: user JWT (access + refresh) for people · SERVICE JWT for worker → gateway · roles ADMIN / USER / SERVICE</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0OTJkNWYzMy0zMjdkLTRlMjQtOGE3NS0zYmFkNjVhZThmYzYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLQkV5IIobUGvnyTP+MpwwkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphNTdkOTQ2Mi1iODJlLTQ1NmUtOTIxOS1hNTg5NzI0ODYzYzBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonwKSrkGWMqRIwWitS97KnAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggwgzCWA6fGZEZ2KAWpH1JRMcsKdP62qPjTY+VjVhmVuekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJa4CW+B8hdM/qwv37tEGv0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGdeV1yVBT3dyu7ld1kJgdYhSgEeqXXsdW3X0ICv5TLcZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUHhZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ5MmQ1ZjMzLTMyN2QtNGUyNC04YTc1LTNiYWQ2NWFlOGZjNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFjMGE4YTVlLTIxZjktNGVkNy1hNmFlLTgyZjVkMmVlMGQ5NHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDCDMJYDp8ZkRnYoBakfUlExywp0/rao+NNj5WNWGZW56JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggYwzM7neVPixOZKk3e0jXN8ncLEBA+NDrZjhVGVnq+2qiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggu3fhhaBoiegF5sNetbDeBvmhoDOkqfR04iSppa7MqVh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGT5+snW8QQR5Bpj9XdXuuAOiT0nql85OzOEz+bZt6hzjQ8gffHsBmALCo9MfKuOiRNdshOwFg2upSr5O+WvJeY=</c2pa:manifest></metadata></svg>
