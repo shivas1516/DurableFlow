@@ -4,10 +4,6 @@
 
 DurableFlow is a learning project focused on building a reliable and scalable system for sequential workflows and AI agent orchestration with fault-tolerant mechanisms.
 
-## High-Level Design
-
-![DurableFlow High-Level Design](https://raw.githubusercontent.com/shivas1516/DurableFlow/main/durableflow-hld.svg)
-
 ## Running the Project
 
 The project uses Docker Compose to manage its containerized infrastructure.
